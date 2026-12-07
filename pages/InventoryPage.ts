@@ -61,10 +61,14 @@ export class InventoryPage {
     return texts.map(toCents);
   }
 
-  /** Passes once the product list is on screen; fails with a clear message if it never is. */
-  async expectLoaded(): Promise<void> {
-    await expect(this.page, 'should be on the inventory page').toHaveURL(/\/inventory\.html$/);
-    await expect(this.title, 'page title').toHaveText('Products');
-    await expect(this.items.first(), 'at least one product is shown').toBeVisible();
+  /**
+   * Passes once the product list is on screen; fails with a clear message if it never is.
+   * `timeout` (ms) is how long each check may keep retrying; leave it out to use the
+   * config default (10 s). Pass a longer one for a slow user.
+   */
+  async expectLoaded(timeout?: number): Promise<void> {
+    await expect(this.page, 'should be on the inventory page').toHaveURL(/\/inventory\.html$/, { timeout });
+    await expect(this.title, 'page title').toHaveText('Products', { timeout });
+    await expect(this.items.first(), 'at least one product is shown').toBeVisible({ timeout });
   }
 }
